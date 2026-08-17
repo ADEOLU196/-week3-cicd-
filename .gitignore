@@ -1,0 +1,26 @@
+# Terraform sensitive state and secret variable files
+*.tfstate
+*.tfstate.backup
+*.tfvars
+terraform.tfvars
+.terraform/
+.terraform.lock.hcl
+
+# SSH Keys & AWS Credentials
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+
+# Python virtual environment & temporary files
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# OS-generated files
+.DS_Store
