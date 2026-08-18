@@ -54,4 +54,4 @@ jobs:
             
             # 3. Pull latest image and run
             docker pull $ECR_REGISTRY/${{ env.ECR_REPOSITORY }}:latest
-            docker run -d -p 5000:5000 --name flask-app $ECR_REGISTRY/${{ env.ECR_REPOSITORY }}:latest
+            docker run -d -p 80:5000 --name flask-app $ECR_REGISTRY/${{ env.ECR_REPOSITORY }}:latest
