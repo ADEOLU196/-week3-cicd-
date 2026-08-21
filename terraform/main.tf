@@ -1,5 +1,6 @@
 resource "aws_ecr_repository" "app" {
   name                 = var.ecr_repository_name
+  force_delete         = true
   image_tag_mutability = "MUTABLE"
 
   image_scanning_configuration {
@@ -58,11 +59,10 @@ resource "aws_route_table_association" "public" {
 
 # EC2 Instance
 resource "aws_instance" "ec2_instance" {
-  ami           = data.aws_ami.amazon_linux.id
+  ami           = data.aws_ami.ubuntu.id
   instance_type = var.instance_type
 
   subnet_id = aws_subnet.public.id
-
 
   vpc_security_group_ids = [
     aws_security_group.ec2_instance.id
@@ -79,21 +79,26 @@ resource "aws_instance" "ec2_instance" {
   }
 }
 
-# Amazon Linux 2023 AMI
-data "aws_ami" "amazon_linux" {
+data "aws_ami" "ubuntu" {
   most_recent = true
-  owners      = ["137112412989"]
+  owners      = ["099720109477"]
 
   filter {
     name   = "name"
-    values = ["al2023-ami-*-x86_64"]
+    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
   }
 
   filter {
     name   = "state"
     values = ["available"]
   }
+
+  filter {
+    name   = "architecture"
+    values = ["x86_64"]
+  }
 }
+
 
 resource "aws_iam_role" "ec2_ecr_role" {
   name = "${var.project_name}-ec2-ecr-role"
@@ -152,7 +157,8 @@ resource "aws_iam_policy" "ecr_pull_policy" {
         Action = [
           "ecr:BatchCheckLayerAvailability",
           "ecr:GetDownloadUrlForLayer",
-          "ecr:BatchGetImage"
+          "ecr:BatchGetImage",
+          "ecr:DescribeRepositories"
         ]
 
         Resource = aws_ecr_repository.app.arn

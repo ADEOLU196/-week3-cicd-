@@ -30,6 +30,15 @@ resource "aws_security_group" "ec2_instance" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  # Flask Application
+  ingress {
+    description = "Flask Application"
+    from_port   = 5000
+    to_port     = 5000
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
   # Outbound traffic
   egress {
     description = "Allow all outbound traffic"

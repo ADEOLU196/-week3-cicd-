@@ -1,4 +1,5 @@
 name: Deploy Flask App to AWS EC2
+# CI/CD deployment pipeline
 
 on:
   push:
